@@ -32,6 +32,12 @@ public class BasicAuthenticator extends Authenticator {
     @Override
     public String getAuthorization(String requestUri, String authenticateHeader, String userName, String userPassword,
             String userRealm) throws AuthenticationException {
+        return getAuthorization("GET", requestUri, authenticateHeader, userName, userPassword, userRealm);
+    }
+
+    @Override
+    public String getAuthorization(String method, String requestUri, String authenticateHeader, String userName,
+            String userPassword, String userRealm) throws AuthenticationException {
 
         validateUsername(userName);
         validatePassword(userPassword);
